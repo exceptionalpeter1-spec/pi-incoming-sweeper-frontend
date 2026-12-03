@@ -1,41 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Incoming Pi Sweeper</title>
-    <style>
-        body {
-            background: #101426;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        .container {
-            max-width: 450px;
-            margin: auto;
-            padding: 30px;
-            background: #1c2540;
-            border-radius: 15px;
-        }
-        h1 { color: #f5b82e; }
-        button {
-            background: #f5b82e;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi Mainnet Sweeper</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px 15px;background:#101426;color:white;font-family:Arial,sans-serif}
+.container{max-width:650px;margin:auto}
+h1{color:#f5b82e}
+.card{background:#1c2540;padding:20px;margin:18px 0;border-radius:12px}
+input{width:100%;padding:13px;margin:9px 0;background:#101426;color:white;border:1px solid #536080;border-radius:7px}
+button{background:#f5b82e;color:#101426;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer}
+.wallet{padding:12px;margin:9px 0;background:#101426;border-radius:7px;overflow-wrap:anywhere}
+.small{color:#aeb9d1;font-size:13px}
+.status{color:#f5b82e}
+.remove{margin-top:8px;background:#536080;color:white}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>Incoming Pi Sweeper</h1>
-        <p>Welcome to our Pi wallet monitoring application.</p>
-        <p>Monitor incoming Pi transactions and review authorized wallet activities.</p>
-        <p>Wallet owners must approve any transfer themselves.</p>
-        <button>Coming Soon</button>
-    </div>
+<div class="container">
+
+<h1>Pi Mainnet Sweeper</h1>
+<p>Multi-wallet incoming Pi monitoring and authorized transfers.</p>
+
+<div class="card">
+<h3>Network</h3>
+<p class="status">Mainnet deployment target</p>
+<p class="small">Backend connection and Mainnet approval required.</p>
+</div>
+
+<div class="card">
+<h3>Source Wallets</h3>
+<p class="small">Add public wallet addresses belonging to participating owners.</p>
+<input id="walletAddress" placeholder="Enter public Pi wallet address">
+<button onclick="addWallet()">Add Wallet</button>
+<div id="walletList"></div>
+</div>
+
+<div class="card">
+<h3>Destination Wallet</h3>
+<input id="destination" placeholder="Destination public Pi wallet address">
+<p class="small">Designated wallet for authorized incoming transfers.</p>
+</div>
+
+<div class="card">
+<h3>Monitoring</h3>
+<p class="status" id="monitorStatus">Backend not connected</p>
+<p class="small">Live incoming transaction detection will appear here after backend integration.</p>
+</div>
+
+<div class="card">
+<h3>Transfer Authorization</h3>
+<p>Transfers must be authorized by the respective wallet owners.</p>
+<p class="small">No secret seeds or passphrases are collected. Automated transfers are not enabled yet.</p>
+</div>
+
+<div class="card">
+<h3>Transaction History</h3>
+<p class="small">No transactions received from the backend yet.</p>
+</div>
+
+</div>
+
+<script>
+const wallets = [];
+
+function addWallet(){
+ const input=document.getElementById("walletAddress");
+ const address=input.value.trim();
+
+ if(!address){
+  alert("Enter a public wallet address.");
+  return;
+ }
+
+ if(wallets.includes(address)){
+  alert("Wallet already added.");
+  return;
+ }
+
+ wallets.push(address);
+
+ const item=document.createElement("div");
+ item.className="wallet";
+
+ const label=document.createElement("span");
+ label.textContent=address;
+
+ const remove=document.createElement("button");
+ remove.textContent="Remove";
+ remove.className="remove";
+
+ remove.onclick=function(){
+  wallets.splice(wallets.indexOf(address),1);
+  item.remove();
+ };
+
+ item.appendChild(label);
+ item.appendChild(document.createElement("br"));
+ item.appendChild(remove);
+
+ document.getElementById("walletList").appendChild(item);
+ input.value="";
+}
+</script>
 </body>
 </html>
